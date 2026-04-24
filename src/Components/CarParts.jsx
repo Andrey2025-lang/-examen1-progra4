@@ -132,13 +132,11 @@ const repuestosFiltrados = repuestos.filter((repuesto) =>
             boxShadow: '0 4px 10px rgba(0,0,0,0.3)'
         }}>
 
-        {repuesto.image && (
-            <img
-                src={repuesto.image}
-                alt={repuesto.name}
-                style={{ width: '100%', height: '160px', objectFit: 'cover' }}
-            />
-        )}
+        <img
+            src={repuesto.image}
+            alt={repuesto.name}
+            style={{ width: '100%', height: '160px', objectFit: 'cover' }}
+        />
 
             <div style={{ padding: '15px' }}>
 

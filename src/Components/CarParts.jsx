@@ -45,7 +45,7 @@ const repuestosFiltrados = repuestos.filter((repuesto) =>
 
     const repuestosVisibles = repuestosFiltrados.slice(0, visibles);
     
-   // const restantes = repuestosFiltrados.length - visibles;
+   const restantes = repuestosFiltrados.length - visibles;
 
     return (
   <div style={{ 
@@ -106,6 +106,86 @@ const repuestosFiltrados = repuestos.filter((repuesto) =>
     {error && (
         <div style={{ textAlign: 'center', marginTop: '50px', color: 'red' }}>
             <p>{error}</p>
+        </div>
+    )}
+
+    //Estos son los manejso de estados
+    {!loading && !error && repuestosFiltrados.length === 0 && (
+        <div style={{ textAlign: 'center', marginTop: '50px', color: '#888', fontSize: '1.2rem' }}>
+            <p>No se encontraron repuestos con ese nombre</p>
+
+
+
+        </div>
+    )}
+
+    <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+        gap: '20px'
+    }}>
+    {repuestosVisibles.map((repuesto, index) => (
+        <div key={index} style={{
+            backgroundColor: '#1a1a2e',
+            borderRadius: '12px',
+            overflow: 'hidden',
+            boxShadow: '0 4px 10px rgba(0,0,0,0.3)'
+        }}>
+
+        {repuesto.image && (
+            <img
+                src={repuesto.image}
+                alt={repuesto.name}
+                style={{ width: '100%', height: '160px', objectFit: 'cover' }}
+            />
+        )}
+
+            <div style={{ padding: '15px' }}>
+
+                <p style={{ color: '#888', fontSize: '11px', margin: '0 0 4px' }}>
+                    {repuesto.category}
+                </p>
+
+
+                <h3 style={{ margin: '0 0 8px', color: 'white' }}>
+                    {repuesto.name}
+                </h3>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <p style={{ color: '#888', fontSize: '13px', margin: 0 }}>
+                        {repuesto.supplier}
+                    </p>
+                    <span style={{
+                        backgroundColor: '#6c4fc4',
+                        color: 'white',
+                        padding: '2px 10px',
+                        borderRadius: '20px',
+                        fontSize: '12px'
+                    }}>
+                        #{repuesto.vehicleId}
+                    </span>
+                </div>
+            </div>
+        </div>
+    ))}
+</div>
+
+    {!loading && !error && restantes > 0 && (
+        <div style={{ textAlign: 'center', marginTop: '30px' }}>
+            <button
+                onClick={() => setVisibles(visibles + 10)}
+                style={{
+                    backgroundColor: '#6c4fc4',
+                    color: 'white',
+                    border: 'none',
+                    padding: '12px 30px',
+                    borderRadius: '25px',
+                    fontSize: '1rem',
+                    cursor: 'pointer'
+                }}
+            >
+                Ver mas ({restantes} restantes)
+            </button>
         </div>
     )}
 
